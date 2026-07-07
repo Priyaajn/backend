@@ -11,15 +11,6 @@
 
 // // Do not use '@' symbol in your databse user's password else it will show an error.
 
-
-
-
-
-
-
-
-
-
 import mongoose from "mongoose";
 
 const connectDB = async () => {

@@ -1,26 +1,96 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
-const appointmentSchema = new mongoose.Schema({
-    userId: { type: String, required: true },
-    docId: { type: String, required: true },
-    slotDate: { type: String, required: true },
-    slotTime: { type: String, required: true },
-    userData: { type: Object, required: true },
-    docData: { type: Object, required: true },
-    amount: { type: Number, required: true },
-    date: { type: Number, required: true },
-    cancelled: { type: Boolean, default: false },
-    payment: { type: Boolean, default: false },
-    isCompleted: { type: Boolean, default: false },
+const appointmentSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: String,
+      required: true,
+      trim: true
+    },
 
-    // ✅ Added fields
-    email: { type: String }, // removed required to avoid crash
-    reminderSent: { type: Boolean, default: false }
-})
+    docId: {
+      type: String,
+      required: true,
+      trim: true
+    },
 
+    slotDate: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    slotTime: {
+      type: String,
+      required: true,
+      trim: true
+    },
+
+    userData: {
+      type: Object,
+      required: true,
+      default: {}
+    },
+
+    docData: {
+      type: Object,
+      required: true,
+      default: {}
+    },
+
+    amount: {
+      type: Number,
+      required: true,
+      min: 0
+    },
+
+    date: {
+      type: Number,
+      required: true,
+      default: Date.now
+    },
+
+    cancelled: {
+      type: Boolean,
+      default: false
+    },
+
+    payment: {
+      type: Boolean,
+      default: false
+    },
+
+    isCompleted: {
+      type: Boolean,
+      default: false
+    },
+
+    email: {
+      type: String,
+      default: "",
+      trim: true,
+      lowercase: true
+    },
+
+    confirmationSent: {
+      type: Boolean,
+      default: false
+    },
+
+    reminderSent: {
+      type: Boolean,
+      default: false
+    }
+  },
+
+  {
+    timestamps: true,
+    minimize: false
+  }
+);
 
 const appointmentModel =
   mongoose.models.appointment ||
-  mongoose.model("appointment", appointmentSchema)
+  mongoose.model("appointment", appointmentSchema);
 
-export default appointmentModel
+export default appointmentModel;

@@ -8,6 +8,12 @@ const connectCloudinary = async () => {
         api_secret: process.env.CLOUDINARY_SECRET_KEY
     });
 
+    try {
+        const result = await cloudinary.api.ping();
+        console.log(result);
+    } catch (error) {
+        console.log(error);
+    }
 }
 
 export default connectCloudinary;
